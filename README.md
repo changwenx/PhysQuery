@@ -127,18 +127,7 @@ Install a CUDA-compatible PyTorch build for your machine. Transformers and the b
 <a id="quick-start"></a>
 ## 🚀 Quick Start
 
-### 1️⃣ Install dependencies
-
-```bash
-git clone https://github.com/changwenx/PhysQuery.git
-cd PhysQuery
-python -m pip install -r requirements.txt
-python scripts/prepare_backbone.py
-```
-
-The last command downloads the backbone resource into `assets/distilgpt2/`. For offline execution, prepare this directory on an internet-connected machine and transfer it before running the experiments.
-
-### 2️⃣ Prepare data
+### 1️⃣ Prepare data
 
 Use one directory per dataset. For example:
 
@@ -154,7 +143,7 @@ Copy the supplied window-index files for PeMS03, PeMS04 and PeMS08 into their co
 
 See [the data preparation guide](docs/datasets.md) for adjacency handling, sensor ordering and split details. The archived PeMS03 run did not load an adjacency file. Raw datasets are not included in this repository.
 
-### 3️⃣ Train the full model
+### 2️⃣ Train the full model
 
 Run commands from the repository root:
 
@@ -181,7 +170,7 @@ Outputs are saved in `experiments/<tag>_<timestamp>/`:
 | `test_metrics.json` | Overall and horizon-specific test metrics |
 | Training log | Training progress and validation scores |
 
-### 4️⃣ Evaluate an existing checkpoint
+### 3️⃣ Evaluate an existing checkpoint
 
 ```bash
 python evaluate.py \
@@ -192,7 +181,7 @@ python evaluate.py \
 
 Use the matching dataset configuration and data split. This command evaluates the saved checkpoint without retraining.
 
-### 5️⃣ Set local resource paths
+### 4️⃣ Set local resource paths
 
 ```bash
 python tools/main.py \
