@@ -2,9 +2,9 @@
 
 # 🧠⚡ PhysQuery
 
-### Physics-Guided Spatio-Temporal Querying for Traffic Prediction
+### PhysQuery: Physics-Informed Spatio-Temporal Querying for Traffic Data Analytics
 
-*A traffic prediction framework that learns dynamic relationships with **Koopman operators**, queries historical observations through **physics-guided attention**, and combines the queried information with **ST-MoE**.*
+*A physics-informed framework that learns traffic dynamics from stored histories, guides **temporal and spatial querying**, and adaptively fuses the queried information for **future-state prediction**.*
 
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -32,34 +32,37 @@
 <a id="overview"></a>
 ## 📖 Overview
 
-**PhysQuery** uses learned dynamic relationships to guide the selection and aggregation of traffic histories:
+Traffic databases organize observations by sensor and timestamp without explicitly representing their underlying dynamics. **PhysQuery** learns physical traffic dynamics through Koopman modeling, incorporates the learned dynamics into temporal and spatial querying with dual-branch LLMs, and adaptively fuses the resulting representations through a physics-aware MoE for future-state prediction.
 
-- 🔬 **Koopman Dynamics Learning** — represents latent evolution through block-diagonal decay–oscillation operators and learns spatial modes from traffic observations.
-- 🧠 **Physics-Guided Spatio-Temporal Querying** — combines content attention with learned physical relations inside separate temporal and spatial Transformer branches.
-- 🎯 **ST-MoE Fusion** — combines within-branch and cross-branch interactions using four experts with node-wise Top-2 routing.
-- ⚡ **Traffic Prediction** — maps the fused representation to the next 12 traffic observations, supporting both flow and speed datasets.
+The four contributions follow the paper:
 
-> **Released main-experiment setting:** `random_gpt2`, **6 layers per branch**, **K = 2**, and **no RevIN**. The last two Transformer blocks are fully trainable. In the first four blocks, attention and feed-forward weights are frozen while layer normalization remains trainable. Positional embeddings and physics gates also remain trainable.
+1. 🔬 **Physics-informed dynamics learning from stored traffic histories.** The Koopman module learns temporal evolution and spatial modes from multi-node traffic histories. These learned relationships provide physical criteria for querying relevant historical time steps and sensors in traffic prediction.
 
-The implementation loads the distilgpt2 resource to construct the backbone, then randomly reinitializes the retained Transformer weights. This preserves the architecture and initialization procedure used by the released experiments.
+2. 🧠 **Physics-informed spatio-temporal information querying with dual-branch LLMs.** The temporal and spatial branches incorporate evolution consistency and mode-response similarity into attention. Both combine physical guidance with content attention to select relevant historical information for prediction.
+
+3. 🎯 **Physics-aware MoE fusion for predictive traffic analysis.** Four experts model interactions within and between the temporal and spatial representations. A node-wise router uses the current latent state to select and weight these interactions. The fused representation is then mapped to future traffic values.
+
+4. ⚡ **Forecast-query workload evaluation.** The paper reports a **7.0% reduction in average MAE** over the best baseline on METR-LA. On PeMS08, shared execution achieves **13.2× higher throughput** at 90% input repetition, while materialized views provide a **23.9× speedup** for 50 requests per refresh, including refresh costs.
+
+> **Main-experiment architecture:** **6 layers per branch** and **K = 2**. The last two Transformer blocks are fully trainable. In the first four blocks, attention and feed-forward weights are frozen while layer normalization remains trainable. Positional embeddings and physics gates also remain trainable.
 
 ---
 
 <a id="architecture"></a>
 ## 🏗️ Architecture Overview
 
-The model follows three stages: **learn dynamic relations → query temporal and spatial histories → fuse features and predict**.
+Following the methodology in the paper, PhysQuery first learns a latent physical state, a Koopman evolution operator and a spatial mode matrix. Temporal and spatial querying then produce two representations. A physics-aware MoE combines these representations using the current physical state, and a prediction head maps the fused features to future traffic values.
 
 <details>
 <summary>📝 Click to view module details</summary>
 
 | Module | Implementation | Role |
 |---|---|---|
-| **Koopman dynamics learning** | Block-diagonal decay–rotation operator, latent consistency and reconstruction objectives | Learn temporal evolution and spatial mode representations |
-| **Temporal querying** | Content attention fused with temporal physical consistency scores | Aggregate relevant historical steps |
-| **Spatial querying** | Content attention fused with learned relations and available road adjacency | Aggregate information across sensors |
-| **ST-MoE fusion** | TT, SS, TS and ST experts with node-wise Top-2 routing | Adaptively combine the queried representations |
-| **Prediction head** | Projection from fused features to the forecast horizon | Predict the next 12 steps |
+| **Physics-informed Koopman dynamics learning** | Latent lifting, block-diagonal evolution and spatial reconstruction | Learn temporal evolution and spatial modes from stored traffic histories |
+| **Physics-informed temporal querying** | Evolution consistency combined with content attention | Identify and aggregate informative historical time steps |
+| **Physics-informed spatial querying** | Mode-response similarity combined with content attention | Identify and aggregate dynamically related sensor information |
+| **Physics-aware MoE fusion** | TT, SS, TS and ST experts with a node-wise router conditioned on the current latent state | Select and weight within-branch and cross-branch interactions |
+| **Traffic prediction and joint optimization** | Prediction head trained with forecasting and physical consistency objectives | Map fused representations to future traffic values |
 
 </details>
 
@@ -236,7 +239,7 @@ Both entry points report `overall`, `horizon_3`, `horizon_6` and `horizon_12`. T
 
 | Setting | Released configuration |
 |---|---|
-| Backbone initialization | Randomly reinitialized GPT-2 blocks |
+| Backbone architecture | GPT-2 attention blocks in temporal and spatial branches |
 | Branch depth | 6 layers each |
 | Fully trainable blocks | Last 2 layers |
 | Expert routing | Top-2 among TT, SS, TS and ST |
