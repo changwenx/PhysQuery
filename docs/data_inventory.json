@@ -1,0 +1,106 @@
+{
+  "PEMS08": [
+    {
+      "name": "PEMS08.csv",
+      "size": 4032
+    },
+    {
+      "name": "adj.npy",
+      "size": 231328
+    },
+    {
+      "name": "PEMS08.npz",
+      "size": 6991207
+    },
+    {
+      "name": "index.npz",
+      "size": 50512
+    }
+  ],
+  "METR-LA": [
+    {
+      "name": "adj.npy",
+      "size": 171524
+    },
+    {
+      "name": "METR-LA.npz",
+      "size": 28377478
+    },
+    {
+      "name": "METR-LA.npy",
+      "size": 113508992
+    }
+  ],
+  "PEMS-BAY": [
+    {
+      "name": "pems-bay.h5",
+      "size": 135930936
+    },
+    {
+      "name": "PEMS-BAY.npz",
+      "size": 136344612
+    },
+    {
+      "name": "adj.npy",
+      "size": 422580
+    },
+    {
+      "name": "PEMS-BAY(original).npy",
+      "size": 271003328
+    }
+  ],
+  "PEMS07": [
+    {
+      "name": "placeholder.txt",
+      "size": 1
+    },
+    {
+      "name": "PEMS07.csv",
+      "size": 15016
+    },
+    {
+      "name": "PEMS07.npz",
+      "size": 43705518
+    },
+    {
+      "name": "adj.npy",
+      "size": 6237640
+    }
+  ],
+  "PEMS04": [
+    {
+      "name": "PEMS04.npz",
+      "size": 11871498
+    },
+    {
+      "name": "PEMS04.csv",
+      "size": 4852
+    },
+    {
+      "name": "index.npz",
+      "size": 48138
+    },
+    {
+      "name": "adj.npy",
+      "size": 377124
+    }
+  ],
+  "PEMS03": [
+    {
+      "name": "PEMS03.npz",
+      "size": 20610714
+    },
+    {
+      "name": "PEMS03.txt",
+      "size": 2862
+    },
+    {
+      "name": "PEMS03.csv",
+      "size": 11994
+    },
+    {
+      "name": "index.npz",
+      "size": 73727
+    }
+  ]
+}

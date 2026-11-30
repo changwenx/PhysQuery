@@ -1,0 +1,20 @@
+{
+  "reference": "six-dataset seed42 random_gpt2 main runs",
+  "original_sha256": {
+    "tools/main.py": "2d7dc103385a2832e6f0ad49a54cf99a6100483d56cad8a4b4093a752d14149f",
+    "phystllm/__init__.py": "fd1b110129afb34f1abb5b08f5611a0afe99ae7b889e25f89aff6324bf6053f2",
+    "phystllm/metrics.py": "7cff47e92068666167a210167834929ce1327758a74171cdf1aee48d88c1bedc",
+    "phystllm/models/st_moe.py": "7f228065f11c63c6ced8d6ba3c7ef99c44f65ee96a542895a01d3b239d1a5430",
+    "phystllm/models/physt_llm.py": "49e6c00afa05d0840f4b917db3871c764358c62143f6fb10f67ad152502c48a0",
+    "phystllm/models/__init__.py": "34b84ddf013b57e48788f7567f260e296721b7e0653e2dfe8b5aa41c7d2edc72",
+    "phystllm/models/physics_gpt2.py": "1c571cee8b33163dfbf853f25086eac10ac6159b172b5f99dd5f301b436b09dd",
+    "phystllm/models/improved_koopman.py": "548ea06f3247e122cc0025a2919ff68fb85afb46b9f1bde4ede47a5d879c2a7b"
+  },
+  "release_changes": [
+    "portable resource paths",
+    "full-model-only relation construction",
+    "initialization extracted without intervention controls",
+    "fail explicitly if requested backbone cannot load",
+    "standalone checkpoint evaluation"
+  ]
+}

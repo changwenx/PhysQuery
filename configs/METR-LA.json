@@ -1,0 +1,57 @@
+{
+  "model": {
+    "use_gpt2": true,
+    "gpt2_path": "assets/distilgpt2",
+    "gpt2_layers": 6,
+    "gpt2_grad_checkpoint": true,
+    "num_last_u_layers": 2,
+    "koopman_constraint_strength": 0.1,
+    "koopman_dim": 64,
+    "koopman_hidden_dim": 64,
+    "koopman_num_regimes": 4,
+    "koopman_regime_strength": 0.01,
+    "hidden_dim": 256,
+    "spatial_encoder_type": "gru",
+    "num_gcn_layers": 3,
+    "use_time_features": true,
+    "steps_per_day": 288,
+    "randomize_gpt2": true,
+    "query_control_seed": 42
+  },
+  "data": {
+    "data_dir": "data",
+    "dataset": "METR-LA",
+    "input_len": 12,
+    "output_len": 12,
+    "eval_horizons": [
+      3,
+      6,
+      12
+    ]
+  },
+  "train": {
+    "seed": 42,
+    "strict_reproducible": false,
+    "num_workers": 4,
+    "lr": 0.0005,
+    "lr_new": 0.0005,
+    "lr_gpt2": 5e-05,
+    "weight_decay": 0.0001,
+    "koopman_loss_weight": 0.1,
+    "loss_type": "mae",
+    "batch_size": 32,
+    "eval_batch_size": 256,
+    "epochs": 50,
+    "patience": 12,
+    "max_grad_norm": 5.0,
+    "select_metric": "overall",
+    "mask_value": 0.0,
+    "lr_scheduler": "cosine",
+    "lr_min": 1e-06,
+    "lr_patience": 8,
+    "lr_factor": 0.5,
+    "amp": true,
+    "amp_dtype": "bf16",
+    "tf32": true
+  }
+}
