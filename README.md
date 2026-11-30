@@ -296,4 +296,3 @@ For this code release, the repository can be referenced as:
 ```
 
 The Transformer implementation depends on [Hugging Face Transformers](https://github.com/huggingface/transformers) and the [distilgpt2 resource](https://huggingface.co/distilbert/distilgpt2). Their upstream licenses apply to those dependencies. Pretrained weights are downloaded separately and are not redistributed here.
-
